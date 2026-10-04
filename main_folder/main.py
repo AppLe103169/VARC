@@ -96,5 +96,5 @@ sif_buton.place(x=200, y=200)
 anahtar = tk.Entry(pencere, font=("Arial", 20))
 anahtar.place(x=100, y=300)
 
-
+#deneme yazısı blah
 pencere.mainloop()
