@@ -8,9 +8,7 @@ def sifrele():
     anahtar_deg = anahtar_kelime.get()
     deger = 0
     for alp in anahtar_deg:
-        print(alp , end="--->")
         deger = ord(alp) + int(deger)
-        print(deger)
 
     sifrelenmis_metin = ""
     for harf in mesaj:
