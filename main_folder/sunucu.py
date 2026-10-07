@@ -9,6 +9,8 @@ def baglan():
         messagebox.showinfo("bağlandı","başarıyla bağlandı")
 
 def gonder():
-    from uygulama import mesaj_git  
-    print(mesaj_git.get())
+    from uygulama import mesaj_git
+    from sifreleme import sifrele
+    arsiv = sifrele(mesaj_git.get())  
+    print(arsiv)
 
