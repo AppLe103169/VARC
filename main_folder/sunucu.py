@@ -4,13 +4,14 @@ def baglan():
 
     port = port_num.get()
     print(port)
-
-    if 1000 <= int(port) <=9999:
-        messagebox.showinfo("bağlandı","başarıyla bağlandı")
+    messagebox.showinfo("bağlandı", "başarıyla bağlandı")
 
 def gonder():
     from uygulama import mesaj_git
-    from sifreleme import sifrele
-    arsiv = sifrele(mesaj_git.get())  
-    print(arsiv)
+    print(mesaj_git.get())
 
+def arsiv(mesaj, anahtar):
+    import sifreleme
+    from tkinter import messagebox
+    sifrelenmis_metin = sifreleme.sifrele(mesaj, anahtar)
+    messagebox.showinfo("şifrelenmiş metin",sifrelenmis_metin)
