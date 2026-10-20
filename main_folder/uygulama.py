@@ -28,32 +28,30 @@ def giris_ekrani():
     anahtar_kelime = tk.Entry(giris, font="Ariel", width=15)
     anahtar_kelime.place(x=60, y=180)
 
-    sonuc = {}    
-    ka = {}
+    bilgiler = {}
+    
     def katıl():
-        print("kullanıcı adı:", kullanici_adi.get())
-        print("lobi kodu:", lobi_kod.get())
-        print("anahtar kelime:", anahtar_kelime.get())
-        sonuc["kod"] = lobi_kod.get()
-        sonuc["kullanici_adi"] = kullanici_adi.get()
+        bilgiler["kullanıcı_adi"] = kullanici_adi.get()
+        bilgiler["lobi_kod"] = lobi_kod.get()
+        bilgiler["anahtar_kelime"] = anahtar_kelime.get()
+    
         giris.destroy()
 
     katıl_but = tk.Button(giris, text="katıl", command=katıl)
     katıl_but.place(x=60, y=240)
 
     giris.mainloop()
-    return sonuc.get("kod", ""),sonuc.get("kullanici_adi", "")
-    
-    
+    return bilgiler
 
 
 
 
-
-def client_ekrani(lobi_kod):
+def client_ekrani():
+    bilgi = giris_ekrani()
+    import sifreleme
     
     client = tk.Tk()
-    client.title(lobi_kod)
+    client.title(bilgi["lobi_kod"])
     client.geometry("500x500")
 
     mesaj_git = tk.Entry(client, font="Ariel", width=40)
@@ -65,25 +63,26 @@ def client_ekrani(lobi_kod):
     tüm_mesajlar = tk.Text(client, font="Ariel", width=52, height=10)
     tüm_mesajlar.place(x=12, y=10)
 
-
+    tüm_mesajlar.config(state="disabled")
     
      
-
+    sifrelenmis_mesaj = sifreleme.sifrele(mesaj_git.get())
     
     
     
     def mesaj_göster(mesaj):
-        tüm_mesajlar.insert(tk.END,  + ": " + mesaj + "\n")
+        tüm_mesajlar.config(state="normal")
+        tüm_mesajlar.insert(tk.END,bilgi["kullanıcı_adi"] + ": " + mesaj + "\n")
         tüm_mesajlar.see(tk.END)
-    
+        tüm_mesajlar.config(state="disabled")
+        mesaj_git.delete(0, tk.END)
+        
     
    
         
 
     client.mainloop()
 
-kod = giris_ekrani()
-if kod:
-    client_ekrani(kod)
+client_ekrani()
 
 
