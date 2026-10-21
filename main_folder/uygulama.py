@@ -50,12 +50,15 @@ def client_ekrani():
     bilgi = giris_ekrani()
     import sifreleme
     
+    
     client = tk.Tk()
     client.title(bilgi["lobi_kod"])
     client.geometry("500x500")
 
     mesaj_git = tk.Entry(client, font="Ariel", width=40)
     mesaj_git.place(x=10,y=450)
+
+    
 
     gonder_but = tk.Button(client,text="gönder" , command=lambda: mesaj_göster(mesaj_git.get()))
     gonder_but.place(x=400, y=450)
@@ -65,24 +68,31 @@ def client_ekrani():
 
     tüm_mesajlar.config(state="disabled")
     
-     
-    sifrelenmis_mesaj = sifreleme.sifrele(mesaj_git.get())
+    
+    
+    
+
     
     
     
     def mesaj_göster(mesaj):
+        sifrelenmis_mesaj = sifreleme.sifrele(mesaj_git.get(), bilgi["anahtar_kelime"])
+        print(sifrelenmis_mesaj)
         tüm_mesajlar.config(state="normal")
         tüm_mesajlar.insert(tk.END,bilgi["kullanıcı_adi"] + ": " + mesaj + "\n")
         tüm_mesajlar.see(tk.END)
         tüm_mesajlar.config(state="disabled")
         mesaj_git.delete(0, tk.END)
         
+        
     
    
         
 
     client.mainloop()
+    
+    
 
-client_ekrani()
+
 
 
