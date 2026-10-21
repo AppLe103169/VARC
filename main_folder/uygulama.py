@@ -49,6 +49,7 @@ def giris_ekrani():
 def client_ekrani():
     bilgi = giris_ekrani()
     import sifreleme
+    import sozluk
     
     
     client = tk.Tk()
@@ -71,13 +72,10 @@ def client_ekrani():
     
     
     
-
-    
-    
-    
     def mesaj_göster(mesaj):
-        sifrelenmis_mesaj = sifreleme.sifrele(mesaj_git.get(), bilgi["anahtar_kelime"])
-        print(sifrelenmis_mesaj)
+        
+        sm = sifreleme.sifrele(mesaj_git.get(), bilgi["anahtar_kelime"])
+        print(sozluk.sifreli)
         tüm_mesajlar.config(state="normal")
         tüm_mesajlar.insert(tk.END,bilgi["kullanıcı_adi"] + ": " + mesaj + "\n")
         tüm_mesajlar.see(tk.END)
@@ -90,6 +88,8 @@ def client_ekrani():
         
 
     client.mainloop()
+
+client_ekrani()
     
     
 
