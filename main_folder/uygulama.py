@@ -75,7 +75,6 @@ def client_ekrani():
     def mesaj_göster(mesaj):
         
         sm = sifreleme.sifrele(mesaj_git.get(), bilgi["anahtar_kelime"])
-        print(sozluk.sifreli)
         tüm_mesajlar.config(state="normal")
         tüm_mesajlar.insert(tk.END,bilgi["kullanıcı_adi"] + ": " + mesaj + "\n")
         tüm_mesajlar.see(tk.END)
