@@ -69,12 +69,11 @@ def client_ekrani():
 
     tüm_mesajlar.config(state="disabled")
     
-    
+    sm = sifreleme.sifrele(mesaj_git.get(), bilgi["anahtar_kelime"])
     
     
     def mesaj_göster(mesaj):
-        
-        sm = sifreleme.sifrele(mesaj_git.get(), bilgi["anahtar_kelime"])
+        sifreleme.sifre_coz()
         tüm_mesajlar.config(state="normal")
         tüm_mesajlar.insert(tk.END,bilgi["kullanıcı_adi"] + ": " + mesaj + "\n")
         tüm_mesajlar.see(tk.END)
