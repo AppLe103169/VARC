@@ -20,9 +20,12 @@ def sifrele(mesaj, key):
         sozluk.sifreli["sm"] += sifrelenmis_harf
     return sozluk.sifreli["sm"]
 
-def sifre_coz():
+def sifre_coz(sm, key):
+    sozluk.key_deg["key"] = 0
     sozluk.cozulmus["mesaj"] = ""
-    for harf in sozluk.sifreli:
+    for alp in key:
+        sozluk.key_deg["key"] += ord(alp)
+    for harf in sm:
         cozulmus_harf = chr(ord(harf) - sozluk.key_deg["key"])
         sozluk.cozulmus["mesaj"] += cozulmus_harf
     print(sozluk.cozulmus["mesaj"])

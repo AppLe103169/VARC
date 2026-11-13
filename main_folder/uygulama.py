@@ -73,7 +73,7 @@ def client_ekrani():
     
     
     def mesaj_göster(mesaj):
-        sifreleme.sifre_coz()
+        sifreleme.sifre_coz(sm, bilgi["anahtar_kelime"])
         tüm_mesajlar.config(state="normal")
         tüm_mesajlar.insert(tk.END,bilgi["kullanıcı_adi"] + ": " + mesaj + "\n")
         tüm_mesajlar.see(tk.END)
