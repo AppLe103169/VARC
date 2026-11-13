@@ -56,13 +56,13 @@ def client_ekrani():
     client.title(bilgi["lobi_kod"])
     client.geometry("500x500")
 
-    mesaj_git = tk.Entry(client, font="Ariel", width=40)
+    mesaj_git = tk.Entry(client, font="Ariel", width=37)
     mesaj_git.place(x=10,y=450)
 
     
 
     gonder_but = tk.Button(client,text="gönder" , command=lambda: mesaj_göster(mesaj_git.get()))
-    gonder_but.place(x=400, y=450)
+    gonder_but.place(x=410, y=450)
 
     tüm_mesajlar = tk.Text(client, font="Ariel", width=52, height=10)
     tüm_mesajlar.place(x=12, y=10)
