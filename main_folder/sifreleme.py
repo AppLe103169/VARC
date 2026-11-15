@@ -2,6 +2,13 @@ import sozluk
 
 sozluk.key_deg["key"] = 0
 
+def anahtar_olustur(key):
+    for alp in key:
+        sozluk.key_deg["key"] += ord(alp)
+        print(sozluk.key_deg)
+        anahtar = sozluk.key_deg["key"]
+    return anahtar
+
 def sifrele(mesaj, key):
     
 
@@ -10,13 +17,11 @@ def sifrele(mesaj, key):
     
 
 
-    for alp in key:
-        sozluk.key_deg["key"] += ord(alp)
-        print(sozluk.key_deg)
+    
         
 
     for harf in mesaj:
-        sifrelenmis_harf = chr(ord(harf) + sozluk.key_deg["key"])
+        sifrelenmis_harf = chr(ord(harf) + key)
         sozluk.sifreli["sm"] += sifrelenmis_harf
     return sozluk.sifreli["sm"]
 

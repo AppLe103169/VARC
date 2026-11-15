@@ -44,13 +44,14 @@ def giris_ekrani():
     return bilgiler
 
 
-
+gönderilecek_mesaj = {}
 
 def client_ekrani():
     bilgi = giris_ekrani()
     import sifreleme
     import sozluk
-    
+
+    anahtar = sifreleme.anahtar_olustur(bilgi["anahtar_kelime"])
     
     client = tk.Tk()
     client.title(bilgi["lobi_kod"])
@@ -69,15 +70,21 @@ def client_ekrani():
 
     tüm_mesajlar.config(state="disabled")
     
-    sm = sifreleme.sifrele(mesaj_git.get(), bilgi["anahtar_kelime"])
+    sm = sifreleme.sifrele(mesaj_git.get(), anahtar)
+    gönderilecek_mesaj["kullanıcı_adi"] = bilgi["kullanıcı_adi"]
+    gönderilecek_mesaj["lobi_kod"] = bilgi["lobi_kod"]
+    gönderilecek_mesaj["anahtar_kelime"] = anahtar
     
     
     def mesaj_göster(mesaj):
+        gönderilecek_mesaj["mesaj"] = mesaj_git.get()
         sifreleme.sifre_coz(sm, bilgi["anahtar_kelime"])
         tüm_mesajlar.config(state="normal")
         tüm_mesajlar.insert(tk.END,bilgi["kullanıcı_adi"] + ": " + mesaj + "\n")
         tüm_mesajlar.see(tk.END)
         tüm_mesajlar.config(state="disabled")
+        #sunucu.al(sifreleme.sifrele(mesaj_git.get(), anahtar))
+        #print("Gönderilecek mesaj:", gönderilecek_mesaj["mesaj"])
         mesaj_git.delete(0, tk.END)
         
         
