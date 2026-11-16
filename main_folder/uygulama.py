@@ -1,7 +1,8 @@
 #global kütüphaneler
 import tkinter as tk
 import sunucu
-
+import threading
+import sozluk
 
 def giris_ekrani():
 
@@ -46,16 +47,24 @@ def giris_ekrani():
 
 
 
+bilgi = giris_ekrani()
 
-
-
+sozluk.bıc["nickname"] = bilgi["kullanıcı_adi"]
+sozluk.bıc["lobi_kod"] = bilgi["lobi_kod"]
+sozluk.bıc["anahtar_kelime"] = bilgi["anahtar_kelime"]
+sozluk.bıc["mesaj"] = ""
 
 
 def client_ekrani():
     #çalıştırılacak olan fonksiyonları import ettik
-    bilgi = giris_ekrani()
+    
     import sifreleme
-    import sozluk
+    
+
+    #sunucuya gönderilecek bilgileri paketledim
+    
+
+    
 
     #kodlarda sadelik için değişkenleri oluşturdum
     lobi_kod = bilgi["lobi_kod"]
@@ -76,17 +85,13 @@ def client_ekrani():
     tüm_mesajlar.place(x=12, y=10)
     tüm_mesajlar.config(state="disabled")
 
-    #sunucuya gönderilecek bilgileri paketledim
-    sunucu.gönderilecek_bilgiler["kullanıcı_adi"] = bilgi["kullanıcı_adi"]
-    sunucu.gönderilecek_bilgiler["lobi_kod"] = bilgi["lobi_kod"]
-    sunucu.gönderilecek_bilgiler["anahtar_kelime"] = anahtar
+    
 
 
     def mesaj_gönder(mesaj):
-        sunucu.dağıtılacak_mesaj["mesaj"] = sifreleme.sifrele(mesaj, anahtar)
-        sunucu.test()
+        sozluk.bıc["mesaj"] = sifreleme.sifrele(mesaj, anahtar)
         tüm_mesajlar.config(state="normal")
-        tüm_mesajlar.insert(tk.END, sunucu.gönderilecek_bilgiler["kullanıcı_adi"] + ": " + sifreleme.sifre_coz(sunucu.dağıtılacak_mesaj["mesaj"], anahtar) + "\n")
+        tüm_mesajlar.insert(tk.END, sozluk.bıc["nickname"] + ": " + sifreleme.sifre_coz(sozluk.bıc["mesaj"], anahtar) + "\n")
         tüm_mesajlar.see(tk.END)
         tüm_mesajlar.config(state="disabled")
         mesaj_git.delete(0, tk.END)
@@ -94,9 +99,19 @@ def client_ekrani():
         
     client.mainloop()
 
-client_ekrani()
-    
-    
+t1 = threading.Thread(target=client_ekrani)
+t2 = threading.Thread(target=sunucu.test)
+
+import sozluk
+
+
+
+
+t1.start()
+t2.start()
+
+
+
 
 
 

@@ -1,12 +1,34 @@
 import socket
+import sozluk
 
-lobiler = {}
-lobiler["lobi1"] = "lobi1"
-lobiler["lobi2"] = "lobi2"
-
-dağıtılacak_mesaj = {}
-gönderilecek_bilgiler = {}
 
 def test():
-    print(gönderilecek_bilgiler["kullanıcı_adi"], ":" , dağıtılacak_mesaj["mesaj"])
-#napıcağımızı bilmiyoruz ama şimdilik bu şekilde bıraktık saygılar alptuğradan
+
+    import socket
+
+
+    
+
+    ad = sozluk.bıc["nickname"]
+    mesaj = sozluk.bıc["mesaj"]
+
+    iletilecek = f"{ad}: {mesaj}"
+
+
+
+
+    server = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+
+    server.bind(("0.0.0.0", 5000))
+    server.listen()
+
+    print("Sunucu çalışıyor...")
+
+    while True:
+        client, address = server.accept()
+
+        print("Bağlanan:", address)
+
+        client.sendall((iletilecek + "\n").encode("utf-8"))
+
+        client.close() 

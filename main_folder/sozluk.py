@@ -4,3 +4,4 @@ key_deg = {}
 
 cozulmus = {}
 
+bıc = {}
