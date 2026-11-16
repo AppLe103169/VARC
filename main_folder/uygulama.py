@@ -1,3 +1,4 @@
+#global kütüphaneler
 import tkinter as tk
 import sunucu
 
@@ -44,54 +45,53 @@ def giris_ekrani():
     return bilgiler
 
 
-gönderilecek_mesaj = {}
+
+
+
+
+
 
 def client_ekrani():
+    #çalıştırılacak olan fonksiyonları import ettik
     bilgi = giris_ekrani()
     import sifreleme
     import sozluk
 
-    anahtar = sifreleme.anahtar_olustur(bilgi["anahtar_kelime"])
+    #kodlarda sadelik için değişkenleri oluşturdum
+    lobi_kod = bilgi["lobi_kod"]
+    anahtar_kelime = bilgi["anahtar_kelime"]
+    anahtar = sifreleme.anahtar_olustur(anahtar_kelime)
     
     client = tk.Tk()
-    client.title(bilgi["lobi_kod"])
+    client.title(lobi_kod)
     client.geometry("500x500")
 
     mesaj_git = tk.Entry(client, font="Ariel", width=37)
     mesaj_git.place(x=10,y=450)
 
-    
-
-    gonder_but = tk.Button(client,text="gönder" , command=lambda: mesaj_göster(mesaj_git.get()))
+    gonder_but = tk.Button(client,text="gönder" , command=lambda: mesaj_gönder(mesaj_git.get()))
     gonder_but.place(x=410, y=450)
 
     tüm_mesajlar = tk.Text(client, font="Ariel", width=52, height=10)
     tüm_mesajlar.place(x=12, y=10)
-
     tüm_mesajlar.config(state="disabled")
-    
-    sm = sifreleme.sifrele(mesaj_git.get(), anahtar)
-    gönderilecek_mesaj["kullanıcı_adi"] = bilgi["kullanıcı_adi"]
-    gönderilecek_mesaj["lobi_kod"] = bilgi["lobi_kod"]
-    gönderilecek_mesaj["anahtar_kelime"] = anahtar
-    
-    
-    def mesaj_göster(mesaj):
-        gönderilecek_mesaj["mesaj"] = mesaj_git.get()
-        sifreleme.sifre_coz(sm, bilgi["anahtar_kelime"])
+
+    #sunucuya gönderilecek bilgileri paketledim
+    sunucu.gönderilecek_bilgiler["kullanıcı_adi"] = bilgi["kullanıcı_adi"]
+    sunucu.gönderilecek_bilgiler["lobi_kod"] = bilgi["lobi_kod"]
+    sunucu.gönderilecek_bilgiler["anahtar_kelime"] = anahtar
+
+
+    def mesaj_gönder(mesaj):
+        sunucu.dağıtılacak_mesaj["mesaj"] = sifreleme.sifrele(mesaj, anahtar)
+        sunucu.test()
         tüm_mesajlar.config(state="normal")
-        tüm_mesajlar.insert(tk.END,bilgi["kullanıcı_adi"] + ": " + mesaj + "\n")
+        tüm_mesajlar.insert(tk.END, sunucu.gönderilecek_bilgiler["kullanıcı_adi"] + ": " + sifreleme.sifre_coz(sunucu.dağıtılacak_mesaj["mesaj"], anahtar) + "\n")
         tüm_mesajlar.see(tk.END)
         tüm_mesajlar.config(state="disabled")
-        #sunucu.al(sifreleme.sifrele(mesaj_git.get(), anahtar))
-        #print("Gönderilecek mesaj:", gönderilecek_mesaj["mesaj"])
         mesaj_git.delete(0, tk.END)
         
         
-    
-   
-        
-
     client.mainloop()
 
 client_ekrani()
