@@ -33,7 +33,6 @@ def sifre_coz(sm, key):
     for harf in sm:
         cozulmus_harf = chr(ord(harf) - key)
         sozluk.cozulmus["mesaj"] += cozulmus_harf
-    print(sozluk.cozulmus["mesaj"])
     return sozluk.cozulmus["mesaj"]
     
 

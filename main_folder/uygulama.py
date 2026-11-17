@@ -89,10 +89,17 @@ def client_ekrani():
 
 
     def mesaj_gönder(mesaj):
-        sozluk.bıc["mesaj"] = sifreleme.sifrele(mesaj, anahtar)
+        a = 0
+        sozluk.bıc["mesaj"] = sifreleme.sifrele(mesaj_git.get(), anahtar)
+        
+        
         tüm_mesajlar.config(state="normal")
         tüm_mesajlar.insert(tk.END, sozluk.bıc["nickname"] + ": " + sifreleme.sifre_coz(sozluk.bıc["mesaj"], anahtar) + "\n")
         tüm_mesajlar.see(tk.END)
+        while a == 100:
+            sunucu.mesaj = sozluk.bıc["mesaj"]
+            a +=1
+        print(sunucu.mesaj)
         tüm_mesajlar.config(state="disabled")
         mesaj_git.delete(0, tk.END)
         

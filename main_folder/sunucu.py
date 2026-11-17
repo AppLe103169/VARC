@@ -1,7 +1,7 @@
 import socket
 import sozluk
 
-
+mesaj = ""
 def test():
 
     import socket
@@ -10,9 +10,9 @@ def test():
     
 
     ad = sozluk.bıc["nickname"]
-    mesaj = sozluk.bıc["mesaj"]
+    
 
-    iletilecek = f"{ad}: {mesaj}"
+    
 
 
 
@@ -29,6 +29,6 @@ def test():
 
         print("Bağlanan:", address)
 
-        client.sendall((iletilecek + "\n").encode("utf-8"))
+        client.sendall((ad + ":" + mesaj + "\n").encode("utf-8"))
 
-        client.close() 
+        #client.close() 
