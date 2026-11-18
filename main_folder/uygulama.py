@@ -96,10 +96,10 @@ def client_ekrani():
         tüm_mesajlar.config(state="normal")
         tüm_mesajlar.insert(tk.END, sozluk.bıc["nickname"] + ": " + sifreleme.sifre_coz(sozluk.bıc["mesaj"], anahtar) + "\n")
         tüm_mesajlar.see(tk.END)
-        while a == 100:
-            sunucu.mesaj = sozluk.bıc["mesaj"]
-            a +=1
-        print(sunucu.mesaj)
+        
+        sunucu.mesaj = sozluk.bıc["mesaj"]
+        sunucu.gönder()
+        
         tüm_mesajlar.config(state="disabled")
         mesaj_git.delete(0, tk.END)
         
@@ -107,7 +107,7 @@ def client_ekrani():
     client.mainloop()
 
 t1 = threading.Thread(target=client_ekrani)
-t2 = threading.Thread(target=sunucu.test)
+t2 = threading.Thread(target=sunucu.sunucu)
 
 import sozluk
 

@@ -1,22 +1,12 @@
+from http import server
 import socket
 import sozluk
 
 mesaj = ""
-def test():
-
-    import socket
-
-
+ad = sozluk.bıc["nickname"]
+def sunucu():
     
-
-    ad = sozluk.bıc["nickname"]
     
-
-    
-
-
-
-
     server = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
 
     server.bind(("0.0.0.0", 5000))
@@ -24,11 +14,15 @@ def test():
 
     print("Sunucu çalışıyor...")
 
-    while True:
-        client, address = server.accept()
+def gönder():
+        while True:
+            client, address = server.accept()
+            
+            print("Bağlanan:", address)
+    
+            client.sendall((ad + ":" + mesaj + "\n").encode("utf-8"))
+    
+        
+            client.close()
 
-        print("Bağlanan:", address)
-
-        client.sendall((ad + ":" + mesaj + "\n").encode("utf-8"))
-
-        #client.close() 
+    
