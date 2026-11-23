@@ -61,7 +61,6 @@ def client_ekrani():
     import sifreleme
     
 
-    #sunucuya gönderilecek bilgileri paketledim
     
 
     
@@ -78,44 +77,32 @@ def client_ekrani():
     mesaj_git = tk.Entry(client, font="Ariel", width=37)
     mesaj_git.place(x=10,y=450)
 
-    gonder_but = tk.Button(client,text="gönder" , command=lambda: mesaj_gönder(mesaj_git.get()))
+    gonder_but = tk.Button(client,text="gönder" , command=lambda: mesaj_gonder(mesaj_git.get()))
     gonder_but.place(x=410, y=450)
 
     tüm_mesajlar = tk.Text(client, font="Ariel", width=52, height=10)
     tüm_mesajlar.place(x=12, y=10)
     tüm_mesajlar.config(state="disabled")
 
-    
+    def mesaj_gonder(mesaj):
+        sozluk.bıc["mesaj"] = sifreleme.sifrele(mesaj, anahtar)
+        sunucu.sunucuyu_baslat(sozluk.bıc["mesaj"], sozluk.bıc["nickname"])
 
 
-    def mesaj_gönder(mesaj):
-        a = 0
-        sozluk.bıc["mesaj"] = sifreleme.sifrele(mesaj_git.get(), anahtar)
-        
-        
+    def mesaj_al(mesaj, nickname):
         tüm_mesajlar.config(state="normal")
-        tüm_mesajlar.insert(tk.END, sozluk.bıc["nickname"] + ": " + sifreleme.sifre_coz(sozluk.bıc["mesaj"], anahtar) + "\n")
-        tüm_mesajlar.see(tk.END)
-        
-        sunucu.mesaj = sozluk.bıc["mesaj"]
-        sunucu.gönder()
-        
+        tüm_mesajlar.insert(tk.END, nickname + ": " + mesaj + "\n")
         tüm_mesajlar.config(state="disabled")
         mesaj_git.delete(0, tk.END)
-        
         
     client.mainloop()
 
 t1 = threading.Thread(target=client_ekrani)
-t2 = threading.Thread(target=sunucu.sunucu)
-
-import sozluk
-
-
+#t2 = threading.Thread(target=sunucu.sunucu)
 
 
 t1.start()
-t2.start()
+#t2.start()
 
 
 

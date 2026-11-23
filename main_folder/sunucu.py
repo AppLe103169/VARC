@@ -1,28 +1,22 @@
-from http import server
 import socket
 import sozluk
-
-mesaj = ""
-ad = sozluk.bıc["nickname"]
-def sunucu():
-    
-    
-    server = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
-
+def sunucuyu_baslat(mesaj, nickname):
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server.bind(("0.0.0.0", 5000))
     server.listen()
 
-    print("Sunucu çalışıyor...")
+    print("Bağlantı bekleniyor...")
 
-def gönder():
-        while True:
-            client, address = server.accept()
-            
-            print("Bağlanan:", address)
+    client, address = server.accept()
+    print("Bağlandı:", address)
+
     
-            client.sendall((ad + ":" + mesaj + "\n").encode("utf-8"))
-    
-        
-            client.close()
+
+    while True:
+        client.sendall((nickname + ":" + mesaj + "\n").encode("utf-8"))
+
+
+    client.close()
+    server.close()
 
     
