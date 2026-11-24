@@ -98,11 +98,8 @@ def client_ekrani():
     client.mainloop()
 
 t1 = threading.Thread(target=client_ekrani)
-#t2 = threading.Thread(target=sunucu.sunucu)
-
-
 t1.start()
-#t2.start()
+
 
 
 

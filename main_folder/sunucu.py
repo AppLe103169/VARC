@@ -13,7 +13,11 @@ def sunucuyu_baslat(mesaj, nickname):
     
 
     while True:
-        client.sendall((nickname + ":" + mesaj + "\n").encode("utf-8"))
+        try:
+            client.sendall((nickname + ":" + mesaj).encode("utf-8"))
+        except (ConnectionResetError, BrokenPipeError):
+            print("İstemci kapatıldı.")
+            break
 
 
     client.close()
