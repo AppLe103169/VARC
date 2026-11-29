@@ -1,8 +1,8 @@
 #global kütüphaneler
+import socket
 import tkinter as tk
-import sunucu
-import threading
 import sozluk
+import threading
 
 def giris_ekrani():
 
@@ -56,16 +56,16 @@ sozluk.bıc["mesaj"] = ""
 
 
 def client_ekrani():
-    #çalıştırılacak olan fonksiyonları import ettik
-    
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     import sifreleme
     
+        
+    HOST = "10.41.246.66"  # Sunucunun IP adresi
+    PORT = 5000
 
+        
+    sock.connect((HOST, PORT))
     
-
-    
-
-    #kodlarda sadelik için değişkenleri oluşturdum
     lobi_kod = bilgi["lobi_kod"]
     anahtar_kelime = bilgi["anahtar_kelime"]
     anahtar = sifreleme.anahtar_olustur(anahtar_kelime)
@@ -85,9 +85,18 @@ def client_ekrani():
     tüm_mesajlar.config(state="disabled")
 
     def mesaj_gonder(mesaj):
-        sozluk.bıc["mesaj"] = sifreleme.sifrele(mesaj, anahtar)
-        sunucu.sunucuyu_baslat(sozluk.bıc["mesaj"], sozluk.bıc["nickname"])
+        if not mesaj.strip():
+            return
 
+        sifreli_mesaj = sifreleme.sifrele(mesaj, anahtar)
+
+        veri = sozluk.bıc["nickname"] + ":" + sifreli_mesaj + "\n"
+
+        try:
+            sock.sendall(veri.encode("utf-8"))
+            mesaj_git.delete(0, tk.END)
+        except OSError:
+            print("Mesaj gönderilemedi.")
 
     def mesaj_al(mesaj, nickname):
         tüm_mesajlar.config(state="normal")
@@ -97,8 +106,7 @@ def client_ekrani():
         
     client.mainloop()
 
-t1 = threading.Thread(target=client_ekrani)
-t1.start()
+client_ekrani()
 
 
 
