@@ -60,11 +60,11 @@ def client_ekrani():
     import sifreleme
     
         
-    HOST = "10.41.246.66"  # Sunucunun IP adresi
+    HOST = "10.185.182.255"  # Sunucunun IP adresi
     PORT = 5000
 
         
-    sock.connect((HOST, PORT))
+    sock.connect(("10.185.182.117", 5000))
     
     lobi_kod = bilgi["lobi_kod"]
     anahtar_kelime = bilgi["anahtar_kelime"]
@@ -94,15 +94,13 @@ def client_ekrani():
 
         try:
             sock.sendall(veri.encode("utf-8"))
+            mesaj_git.config(state="normal")
+            mesaj_git.insert(tk.END, sozluk.bıc["nickname"] + ": " + mesaj)
             mesaj_git.delete(0, tk.END)
         except OSError:
             print("Mesaj gönderilemedi.")
 
-    def mesaj_al(mesaj, nickname):
-        tüm_mesajlar.config(state="normal")
-        tüm_mesajlar.insert(tk.END, nickname + ": " + mesaj + "\n")
-        tüm_mesajlar.config(state="disabled")
-        mesaj_git.delete(0, tk.END)
+    
         
     client.mainloop()
 
