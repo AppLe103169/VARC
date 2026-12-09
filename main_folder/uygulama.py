@@ -60,10 +60,6 @@ def client_ekrani():
     import sifreleme
     
         
-    HOST = "10.185.182.255"  # Sunucunun IP adresi
-    PORT = 5000
-
-        
     sock.connect(("10.185.182.117", 5000))
     
     lobi_kod = bilgi["lobi_kod"]
@@ -100,8 +96,35 @@ def client_ekrani():
         except OSError:
             print("Mesaj gönderilemedi.")
 
-    
-        
+    dosya = sock.makefile("r", encoding="utf-8")
+
+    def mesaj_al():
+        try:
+            while True:
+                gelen_mesaj = dosya.readline()
+
+                if not gelen_mesaj:
+                    break
+
+                nickname, sifreli_mesaj = gelen_mesaj.strip().split(":", 1)
+                cozulmus_mesaj = sifreleme.sifre_coz(sifreli_mesaj, anahtar)
+
+                tüm_mesajlar.config(state="normal")
+                tüm_mesajlar.insert(tk.END, nickname + ": " + cozulmus_mesaj + "\n")
+                tüm_mesajlar.config(state="disabled")
+        except ConnectionResetError:
+            print("Bağlantı kesildi.")
+        finally:
+            dosya.close()
+            sock.close()
+
+    def mesajdin():
+        while True:
+            mesaj = sock.recv(1024).decode("utf-8")
+            print("Gelen mesaj:", mesaj.strip())
+
+    threading.Thread(target=mesaj_al, daemon=True).start()
+
     client.mainloop()
 
 client_ekrani()
