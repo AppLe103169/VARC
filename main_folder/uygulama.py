@@ -104,6 +104,7 @@ def client_ekrani():
                 gelen_mesaj = dosya.readline()
 
                 if not gelen_mesaj:
+                    print("gelen mesaj yok")
                     break
 
                 nickname, sifreli_mesaj = gelen_mesaj.strip().split(":", 1)
@@ -115,13 +116,9 @@ def client_ekrani():
         except ConnectionResetError:
             print("Bağlantı kesildi.")
         finally:
+            print("kapatıyorum")
             dosya.close()
             sock.close()
-
-    def mesajdin():
-        while True:
-            mesaj = sock.recv(1024).decode("utf-8")
-            print("Gelen mesaj:", mesaj.strip())
 
     threading.Thread(target=mesaj_al, daemon=True).start()
 
