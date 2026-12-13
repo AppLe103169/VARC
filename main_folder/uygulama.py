@@ -1,9 +1,10 @@
 #global kütüphaneler
 import socket
 import tkinter as tk
+from tkinter import ttk
 import sozluk
 import threading
-
+lobiler = ["lobi1", "lobi2", "lobi3"]
 def giris_ekrani():
 
     giris = tk.Tk()
@@ -19,7 +20,7 @@ def giris_ekrani():
     lobi_kod_label = tk.Label(giris, text="lobi kodu", font="Ariel")
     lobi_kod_label.place(x=60, y=90)
 
-    lobi_kod = tk.Entry(giris, font="Ariel", width=15)
+    lobi_kod = ttk.Combobox(giris, values=lobiler, state="readonly", font="Ariel", width=15)
     lobi_kod.place(x=60, y=120)
 
 
@@ -36,7 +37,7 @@ def giris_ekrani():
         bilgiler["kullanıcı_adi"] = kullanici_adi.get()
         bilgiler["lobi_kod"] = lobi_kod.get()
         bilgiler["anahtar_kelime"] = anahtar_kelime.get()
-    
+        print(bilgiler["lobi_kod"])
         giris.destroy()
 
     katıl_but = tk.Button(giris, text="katıl", command=katıl)
@@ -60,11 +61,13 @@ def client_ekrani():
     import sifreleme
     
         
-    sock.connect(("10.185.182.117", 5000))
+    sock.connect(("172.17.191.117", 5000))
     
     lobi_kod = bilgi["lobi_kod"]
     anahtar_kelime = bilgi["anahtar_kelime"]
     anahtar = sifreleme.anahtar_olustur(anahtar_kelime)
+
+
     
     client = tk.Tk()
     client.title(lobi_kod)
@@ -86,12 +89,11 @@ def client_ekrani():
 
         sifreli_mesaj = sifreleme.sifrele(mesaj, anahtar)
 
-        veri = sozluk.bıc["nickname"] + ":" + sifreli_mesaj + "\n"
+        veri = sozluk.bıc["nickname"] + ":" + sifreli_mesaj +":"+ lobi_kod + "\n"
 
         try:
             sock.sendall(veri.encode("utf-8"))
             mesaj_git.config(state="normal")
-            mesaj_git.insert(tk.END, sozluk.bıc["nickname"] + ": " + mesaj)
             mesaj_git.delete(0, tk.END)
         except OSError:
             print("Mesaj gönderilemedi.")
@@ -103,12 +105,17 @@ def client_ekrani():
             while True:
                 gelen_mesaj = dosya.readline()
 
+                mesaj = sock.recv(1024).decode("utf-8")
+                print("gelen mesaj:", mesaj)
                 if not gelen_mesaj:
                     print("gelen mesaj yok")
                     break
 
-                nickname, sifreli_mesaj = gelen_mesaj.strip().split(":", 1)
+                parcalar = gelen_mesaj.strip().split(":")
+                nickname = parcalar[0]
+                sifreli_mesaj = parcalar[1]
                 cozulmus_mesaj = sifreleme.sifre_coz(sifreli_mesaj, anahtar)
+                
 
                 tüm_mesajlar.config(state="normal")
                 tüm_mesajlar.insert(tk.END, nickname + ": " + cozulmus_mesaj + "\n")
