@@ -28,9 +28,14 @@ def sifrele(mesaj, key):
 
 def sifre_coz(sm, key):
     
-    sozluk.cozulmus["mesaj"] = ""
     
-    for harf in sm:
+    sozluk.cozulmus["mesaj"] = ""
+    parcalar = sm.split("-")
+    sifreli_mesaj = parcalar[0]
+    fonksiyon_kodu = parcalar[1]
+    print("fonksiyon kodu:", fonksiyon_kodu)
+
+    for harf in sifreli_mesaj:
         cozulmus_harf = chr(ord(harf) - key)
         sozluk.cozulmus["mesaj"] += cozulmus_harf
     return sozluk.cozulmus["mesaj"]

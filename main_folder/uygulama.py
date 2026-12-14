@@ -89,7 +89,7 @@ def client_ekrani():
 
         sifreli_mesaj = sifreleme.sifrele(mesaj, anahtar)
 
-        veri = sozluk.bıc["nickname"] + ":" + sifreli_mesaj +":"+ lobi_kod + "\n"
+        veri = sozluk.bıc["nickname"] + ":" + sifreli_mesaj +"-"+ lobi_kod + "<" + "\n"
 
         try:
             sock.sendall(veri.encode("utf-8"))
@@ -105,13 +105,13 @@ def client_ekrani():
             while True:
                 gelen_mesaj = dosya.readline()
 
-                mesaj = sock.recv(1024).decode("utf-8")
-                print("gelen mesaj:", mesaj)
+                
+                print("gelen mesaj:", gelen_mesaj)
                 if not gelen_mesaj:
                     print("gelen mesaj yok")
                     break
 
-                parcalar = gelen_mesaj.strip().split(":")
+                parcalar = gelen_mesaj.split(":")
                 nickname = parcalar[0]
                 sifreli_mesaj = parcalar[1]
                 cozulmus_mesaj = sifreleme.sifre_coz(sifreli_mesaj, anahtar)
