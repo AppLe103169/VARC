@@ -70,7 +70,7 @@ def client_ekrani():
 
     
     client = tk.Tk()
-    client.title(lobi_kod)
+    client.title("VARC" + lobi_kod)
     client.geometry("500x500")
 
     mesaj_git = tk.Entry(client, font="Ariel", width=37)
