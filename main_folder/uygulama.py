@@ -8,16 +8,17 @@ lobiler = ["lobi1", "lobi2", "lobi3"]
 def giris_ekrani():
 
     giris = tk.Tk()
-    giris.title("giriş")
+    giris.title("Giriş")
     giris.geometry("300x300")
+    giris.resizable(False, False)
 
-    kullanici_adi_label = tk.Label(giris, text="kullanıcı adı", font="Ariel")
+    kullanici_adi_label = tk.Label(giris, text="Kullanıcı Adı", font="Ariel")
     kullanici_adi_label.place(x=60, y=20)
 
     kullanici_adi = tk.Entry(giris, font="Ariel", width=15)
     kullanici_adi.place(x=60, y=50)
 
-    lobi_kod_label = tk.Label(giris, text="lobi kodu", font="Ariel")
+    lobi_kod_label = tk.Label(giris, text="Lobi Kodu", font="Ariel")
     lobi_kod_label.place(x=60, y=90)
 
     lobi_kod = ttk.Combobox(giris, values=lobiler, state="readonly", font="Ariel", width=15)
@@ -25,7 +26,7 @@ def giris_ekrani():
 
 
 
-    anahtar_kelime_label = tk.Label(giris, text="anahtar kelime", font="Ariel")
+    anahtar_kelime_label = tk.Label(giris, text="Anahtar Kelime", font="Ariel")
     anahtar_kelime_label.place(x=60, y=150)
 
     anahtar_kelime = tk.Entry(giris, font="Ariel", width=15)
@@ -40,7 +41,7 @@ def giris_ekrani():
         print(bilgiler["lobi_kod"])
         giris.destroy()
 
-    katıl_but = tk.Button(giris, text="katıl", command=katıl)
+    katıl_but = tk.Button(giris, text="Katıl", command=katıl)
     katıl_but.place(x=60, y=240)
 
     giris.mainloop()
@@ -70,16 +71,16 @@ def client_ekrani():
 
     
     client = tk.Tk()
-    client.title("VARC" + lobi_kod)
+    client.title("VARC " + lobi_kod)
     client.geometry("500x500")
-
+    client.resizable(False, False)
     mesaj_git = tk.Entry(client, font="Ariel", width=37)
     mesaj_git.place(x=10,y=450)
 
-    gonder_but = tk.Button(client,text="gönder" , command=lambda: mesaj_gonder(mesaj_git.get()))
-    gonder_but.place(x=410, y=450)
+    gonder_but = tk.Button(client,text="Gönder" , command=lambda: mesaj_gonder(mesaj_git.get()))
+    gonder_but.place(x=440, y=450)
 
-    tüm_mesajlar = tk.Text(client, font="Ariel", width=52, height=10)
+    tüm_mesajlar = tk.Text(client, font="Ariel", width=43, height=17)
     tüm_mesajlar.place(x=12, y=10)
     tüm_mesajlar.config(state="disabled")
 
