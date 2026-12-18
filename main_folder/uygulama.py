@@ -62,7 +62,7 @@ def client_ekrani():
     import sifreleme
     
         
-    sock.connect(("172.17.191.117", 5000))
+    sock.connect(("192.168.1.110", 5000))
     
     lobi_kod = bilgi["lobi_kod"]
     anahtar_kelime = bilgi["anahtar_kelime"]
@@ -83,6 +83,10 @@ def client_ekrani():
     tüm_mesajlar = tk.Text(client, font="Ariel", width=43, height=17)
     tüm_mesajlar.place(x=12, y=10)
     tüm_mesajlar.config(state="disabled")
+
+    scrollbar = tk.Scrollbar(client, command=tüm_mesajlar.yview)
+    scrollbar.place(x=470, y=10, height=400)
+    tüm_mesajlar.config(yscrollcommand=scrollbar.set)
 
     def mesaj_gonder(mesaj):
         if not mesaj.strip():

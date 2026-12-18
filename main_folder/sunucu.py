@@ -1,55 +1,83 @@
-
 import socket
 import threading
 
 clients = []
+
+lobiler = {
+    "lobi1": [],
+    "lobi2": [],
+    "lobi3": []
+}
+
+istemci_lobileri = {}
+
+lobi_lock = threading.Lock()
 
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 server.bind(("0.0.0.0", 5000))
 server.listen()
 
-print("bağlantı bekleniyor...")
+print("Sunucu başlatıldı. Bağlantılar bekleniyor...")
 
-def mesaj_yolla(gonderen, mesaj):
-    for client in clients:
-        if client != gonderen:
-            try:
-                client.sendall(mesaj.encode("utf-8"))
-            except:
-                print("Mesaj gönderilemedi.")
-                clients.remove(client)
-                client.close()
+def mesaj_yolla(gonderen, mesaj, lobi):
+    veri = f"{gonderen}:{mesaj}"
+    with lobi_lock:
+        hedefler = list(lobiler[lobi])
 
-def client_handler(client_socket, addr):
-    print(f"{addr} bağlandı.")
+    for client in hedefler:
+        try:
+            client.sendall((veri + "-" + "\n").encode("utf-8"))
+
+        except OSError:
+             print("mesaj gönderilemedi")
+             with lobi_lock:
+                if client in lobiler[lobi]:
+                    lobiler[lobi].remove(client)
+                    client.close()
+
+def client_handler(client, address):
+    print("bağlandı: ", address)
 
     try:
-        dosya = client_socket.makefile("r", encoding="utf-8")
+        dosya = client.makefile("r", encoding="utf-8")
 
         while True:
             mesaj = dosya.readline()
-            if not mesaj:
-                break
-            print("gelen mesaj:", mesaj.strip())
-            mesaj_yolla(client_socket, mesaj)
+            parcalar = mesaj.split(":")
+            ad = parcalar[0]
+            sfmsj = parcalar[1]
+            lobi_p = sfmsj.split("-")
+            lobi = lobi_p[1]
+            ama = lobi.split("<")
 
-    except (ConnectionResetError, OSError):
-        print(f"{addr} bağlantısı kesildi.")
+            if ama[0] not in lobiler:
+                client.sendall("Geçersiz lobi adı".encode("utf-8"))
+                client.close()
+                return
+            with lobi_lock:
+                if client not in lobiler[ama[0]]:
+                    lobiler[ama[0]].append(client)
+                istemci_lobileri[client] = ama[0]
+
+            if not mesaj:
+                print("mesaj yok")
+                break
+            mesaj_yolla(ad, lobi_p[0], ama[0])
+
+    except(ConnectionResetError, OSError):
+            print("bağlantı kesildi: ", address)
     finally:
-        if client_socket in clients:
-            clients.remove(client_socket)
-        client_socket.close()
-        print(f"{addr} bağlantısı kapatıldı.")
+        client.close()
+        print("bağlantı kapatıldı: ", address)
 
 try:
     while True:
-        client, addr = server.accept()
+        client, address = server.accept()
         clients.append(client)
-        thread = threading.Thread(target=client_handler, args=(client, addr))
-        thread.start()
+        threading.Thread(target=client_handler, args=(client, address), daemon=True).start()
 except KeyboardInterrupt:
     print("Sunucu kapatılıyor...")
 finally:
-    print("Tüm bağlantılar kapatılıyor...")
     server.close()
+    print("Sunucu kapatıldı.")
