@@ -62,7 +62,7 @@ def client_ekrani():
     import sifreleme
     
         
-    sock.connect(("192.168.1.110", 5000))
+    sock.connect(("172.17.191.117", 5000))
     
     lobi_kod = bilgi["lobi_kod"]
     anahtar_kelime = bilgi["anahtar_kelime"]
@@ -74,18 +74,18 @@ def client_ekrani():
     client.title("VARC " + lobi_kod)
     client.geometry("500x500")
     client.resizable(False, False)
-    mesaj_git = tk.Entry(client, font="Ariel", width=37)
+    mesaj_git = tk.Entry(client, font="Ariel", width=35)
     mesaj_git.place(x=10,y=450)
 
     gonder_but = tk.Button(client,text="Gönder" , command=lambda: mesaj_gonder(mesaj_git.get()))
     gonder_but.place(x=440, y=450)
 
-    tüm_mesajlar = tk.Text(client, font="Ariel", width=43, height=17)
+    tüm_mesajlar = tk.Text(client, font="Ariel", width=38, height=17)
     tüm_mesajlar.place(x=12, y=10)
     tüm_mesajlar.config(state="disabled")
 
     scrollbar = tk.Scrollbar(client, command=tüm_mesajlar.yview)
-    scrollbar.place(x=470, y=10, height=400)
+    scrollbar.place(x=470, y=10, height=410)
     tüm_mesajlar.config(yscrollcommand=scrollbar.set)
 
     def mesaj_gonder(mesaj):
@@ -111,7 +111,7 @@ def client_ekrani():
                 gelen_mesaj = dosya.readline()
 
                 
-                print("gelen mesaj:", gelen_mesaj)
+                
                 if not gelen_mesaj:
                     print("gelen mesaj yok")
                     break
