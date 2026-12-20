@@ -60,9 +60,10 @@ sozluk.bıc["mesaj"] = ""
 def client_ekrani():
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     import sifreleme
-    
+
+    HOST = "172.17.191.117"
         
-    sock.connect(("172.17.191.117", 5000))
+    sock.connect((HOST, 5000))
     
     lobi_kod = bilgi["lobi_kod"]
     anahtar_kelime = bilgi["anahtar_kelime"]
