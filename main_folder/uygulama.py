@@ -4,13 +4,20 @@ import tkinter as tk
 from tkinter import ttk
 import sozluk
 import threading
+from PIL import Image, ImageTk
+
 lobiler = ["lobi1", "lobi2", "lobi3"]
 def giris_ekrani():
-
+    resim = Image.open("varc_giris.jpeg")
+    resim = resim.resize((300, 300), Image.LANCZOS)
+    
     giris = tk.Tk()
     giris.title("Giriş")
     giris.geometry("300x300")
     giris.resizable(False, False)
+    resim_tk = ImageTk.PhotoImage(resim)
+    etiket = tk.Label(giris, image=resim_tk)
+    etiket.place(x=0, y=0, relwidth=1, relheight=1)
 
     kullanici_adi_label = tk.Label(giris, text="Kullanıcı Adı", font="Ariel")
     kullanici_adi_label.place(x=60, y=20)
@@ -60,8 +67,9 @@ sozluk.bıc["mesaj"] = ""
 def client_ekrani():
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     import sifreleme
-
-    HOST = "172.17.191.117"
+    bg = Image.open("varc_bg.jpeg")
+    bg = bg.resize((500, 500), Image.LANCZOS)
+    HOST = "192.168.1.104"
         
     sock.connect((HOST, 5000))
     
@@ -75,6 +83,11 @@ def client_ekrani():
     client.title("VARC " + lobi_kod)
     client.geometry("500x500")
     client.resizable(False, False)
+    bg_tk = ImageTk.PhotoImage(bg)
+    etiket = tk.Label(client, image=bg_tk)
+    etiket.place(x=0, y=0, relwidth=1, relheight=1)
+
+
     mesaj_git = tk.Entry(client, font="Ariel", width=35)
     mesaj_git.place(x=10,y=450)
 
